@@ -20,6 +20,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#145A63" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const jsonLd = { "@context": "https://schema.org", "@type": "PetStore", name: businessConfig.name, address: { "@type": "PostalAddress", streetAddress: "Rua Manoel Otaviano Diniz Junqueira Filho", addressLocality: "Taboão da Serra", addressRegion: "SP", postalCode: "06766-130", addressCountry: "BR" }, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "19:00" }], sameAs: [businessConfig.instagramUrl] };
+  const jsonLd = { "@context": "https://schema.org", "@type": "PetStore", name: businessConfig.name, address: { "@type": "PostalAddress", streetAddress: "Rua Manoel Otaviano Diniz Junqueira Filho", addressLocality: "Taboão da Serra", addressRegion: "SP", postalCode: "06766-130", addressCountry: "BR" }, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], ...businessConfig.openingTimes }], sameAs: [businessConfig.instagramUrl] };
   return <html lang="pt-BR" className={`${manrope.variable} ${playfair.variable}`}><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /></body></html>;
 }

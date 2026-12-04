@@ -1,3 +1,7 @@
+const opens = "08:00";
+const closes = "17:00";
+const weekdayHours = `${opens} às ${closes}`;
+
 export const businessConfig = {
   name: "Pet Shop São Francisco",
   shortName: "São Francisco",
@@ -8,9 +12,10 @@ export const businessConfig = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Manoel+Otaviano+Diniz+Junqueira+Filho%2C+Tabo%C3%A3o+da+Serra%2C+SP%2C+06766-130",
   mapsEmbedUrl: "https://www.google.com/maps?q=Rua+Manoel+Otaviano+Diniz+Junqueira+Filho%2C+Tabo%C3%A3o+da+Serra%2C+SP%2C+06766-130&output=embed",
   rating: { value: "5,0", count: 22 },
+  openingTimes: { opens, closes },
+  hoursSummary: `Seg–sáb, ${weekdayHours}`,
   hours: [
-    ["Segunda a sexta", "08:00–19:00"],
-    ["Sábado", "08:00–19:00"],
+    ["Segunda-feira a sábado", weekdayHours],
     ["Domingo", "Fechado"],
   ] as const,
 } as const;
